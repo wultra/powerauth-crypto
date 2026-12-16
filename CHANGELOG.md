@@ -10,14 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.3.0] - 2026-12-16
 
-
 ### Fixed
 
 - Standard RESTful API documentation does not match the implementation [(#992)](https://github.com/wultra/powerauth-crypto/issues/992)
 
 
 ## [2.2.0] - 2026-07-01
-
 
 ### Added
 
