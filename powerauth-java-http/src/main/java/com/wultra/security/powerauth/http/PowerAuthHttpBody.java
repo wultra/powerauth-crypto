@@ -39,7 +39,7 @@ public class PowerAuthHttpBody {
 
         String requestUriHash = "";
         if (requestUri != null) {
-            byte[] bytes = requestUri.getBytes(StandardCharsets.UTF_8);
+            final byte[] bytes = requestUri.getBytes(StandardCharsets.UTF_8);
             requestUriHash = Base64.getEncoder().encodeToString(bytes);
         }
 

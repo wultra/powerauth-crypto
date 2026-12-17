@@ -63,10 +63,44 @@ public abstract class PowerAuthHttpHeader {
      * Helper method to build key-value pair.
      * @param key Key.
      * @param value Value.
+     * @param last Indicates if this is the last header key-value pair.
+     * @return Key-value pair, constructed as: {key}="{value}".
+     */
+    protected String headerField(String key, String value, boolean last) {
+        return (key + "=\"" + value + "\"") + (last ? "" : ", ");
+    }
+
+    /**
+     * Helper method to build key-value pair.
+     * @param key Key.
+     * @param value Value.
      * @return Key-value pair, constructed as: {key}="{value}".
      */
     protected String headerField(String key, String value) {
-        return key + "=\"" + value + "\"";
+        return headerField(key, value, false);
+    }
+
+    /**
+     * Helper method to build optional key-value pair. If the value is not present (null),
+     * this header results in empty string.
+     * @param key Key.
+     * @param value Value.
+     * @param last Indicates if this is the last header key-value pair.
+     * @return Key-value pair, constructed as: {key}="{value}" if the value is empty, empty string otherwise.
+     */
+    protected String optionalHeaderField(String key, String value, boolean last) {
+        return value == null ? "" : headerField(key, value, last);
+    }
+
+    /**
+     * Helper method to build optional key-value pair. If the value is not present (null),
+     * this header results in empty string.
+     * @param key Key.
+     * @param value Value.
+     * @return Key-value pair, constructed as: {key}="{value}" if the value is empty, empty string otherwise.
+     */
+    protected String optionalHeaderField(String key, String value) {
+        return optionalHeaderField(key, value, false);
     }
 
     // Abstract methods to be overridden by subclass headers

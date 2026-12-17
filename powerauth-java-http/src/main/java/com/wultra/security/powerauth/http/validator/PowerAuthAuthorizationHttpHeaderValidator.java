@@ -102,6 +102,14 @@ public class PowerAuthAuthorizationHttpHeaderValidator {
             throw new InvalidPowerAuthHttpHeaderException("POWER_AUTH_AUTHORIZATION_VERSION_INVALID");
         }
 
+        // Check that the client data is correct, if present
+        final String clientData = header.getClientData();
+        if (clientData != null) {
+            if (!ValueTypeValidator.isValidBase64OfLength(clientData, 128)) {
+                throw new InvalidPowerAuthHttpHeaderException("POWER_AUTH_CLIENT_DATA_INVALID");
+            }
+        }
+
     }
 
 }

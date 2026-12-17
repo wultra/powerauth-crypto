@@ -120,9 +120,9 @@ public class PowerAuthEncryptionHttpHeader extends PowerAuthHttpHeader {
     @Override
     public String buildHttpHeader() {
         return POWERAUTH_PREFIX
-                + headerField(Key.APPLICATION_KEY, this.applicationKey) + ", "
-                + (this.activationId == null ? "" : headerField(Key.ACTIVATION_ID, this.activationId) + ", ")
-                + headerField(Key.VERSION, this.version);
+                + headerField(Key.APPLICATION_KEY, this.applicationKey)
+                + optionalHeaderField(Key.ACTIVATION_ID, this.activationId)
+                + headerField(Key.VERSION, this.version, true);
     }
 
     /**
