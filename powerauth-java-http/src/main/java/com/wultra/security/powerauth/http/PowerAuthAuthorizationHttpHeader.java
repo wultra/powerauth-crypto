@@ -175,6 +175,7 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
         this.activationId         = map.get(Key.ACTIVATION_ID);
         this.applicationKey       = map.get(Key.APPLICATION_ID);
         this.nonce                = map.get(Key.NONCE);
+        this.clientData           = map.get(Key.CLIENT_DATA);
         this.version              = map.get(Key.VERSION);
         switch (version) {
             case "3.0", "3.1", "3.2", "3.3" -> {
@@ -184,7 +185,6 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
             default -> {
                 this.authCodeType = map.get(Key.AUTH_CODE_TYPE);
                 this.authCode     = map.get(Key.AUTH_CODE);
-                this.clientData   = map.get(Key.CLIENT_DATA);
             }
         }
         return this;
