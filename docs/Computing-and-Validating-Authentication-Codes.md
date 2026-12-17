@@ -35,7 +35,7 @@ The components of the string above are the following:
 		1. _Note: The GET request normalization is inspired by the OAuth 1.0a request normalization._
 	- In case of request with body (such as POST and PUT requests), data from the resource body (bytes) are encoded using Base64 with UTF-8 encoding and appended:
 		- `REQUEST_DATA = BASE64.encode(ByteUtils.getBytes(HTTP['body']))`
-- `${CLIENT_DATA}` (optional) - Small, at most 128 byte long associated client data (raw bytes encoded as Base64 and send in the authorization header).  
+- `${CLIENT_DATA}` (optional) - Small, at most 128 bytes long associated client data (raw bytes encoded as Base64 and sent in the authorization header).  
 
 In case the data for offline authentication is being normalized, then the following rules are applied:
 
