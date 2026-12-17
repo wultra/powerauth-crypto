@@ -11,7 +11,7 @@ In practical deployment, Intermediate Server Application is responsible for buil
 Normalized data to be signed are built using the following procedure:
 
 ```
-REQUEST_DATA = ${REQUEST_METHOD}&${REQUEST_URI_IDENTIFIER}&${NONCE}&${REQUEST_BODY}
+REQUEST_DATA = ${REQUEST_METHOD}&${REQUEST_URI_IDENTIFIER}&${NONCE}&${REQUEST_BODY}(&${CLIENT_DATA})?
 DATA = ${REQUEST_DATA}&${APPLICATION_SECRET}
 ```
 
@@ -35,6 +35,7 @@ The components of the string above are the following:
 		1. _Note: The GET request normalization is inspired by the OAuth 1.0a request normalization._
 	- In case of request with body (such as POST and PUT requests), data from the resource body (bytes) are encoded using Base64 with UTF-8 encoding and appended:
 		- `REQUEST_DATA = BASE64.encode(ByteUtils.getBytes(HTTP['body']))`
+- `${CLIENT_DATA}` (optional) - Small, at most 128 byte long associated client data (raw bytes encoded as Base64 and send in the authorization header).  
 
 In case the data for offline authentication is being normalized, then the following rules are applied:
 
@@ -150,6 +151,19 @@ X-PowerAuth-Authorization: PowerAuth
  	pa_nonce="nHLMxrOzq0JxANqYPDO5xQ==", 
  	pa_auth_code_type="possession_knowledge", 
  	pa_auth_code="Hxdu5EYzKG1R2EvifAr45cFkYHTbaxuhFhUNh6yOa6OcPhP8Pp8iSszlAKQPW8w6sIAFYbQAsvxjK/VKs1elqw==", 
+ 	pa_version="4.0" 
+```
+
+When associated client data is present, the header contains an optional value `pa_client_data`:
+
+```
+X-PowerAuth-Authorization: PowerAuth
+ 	pa_activation_id="3b09d6fd-9640-4731-bc99-8324672f4b27",
+ 	pa_application_key="oQ9jp0rJ+8zpJcBwaHCv6g==", 
+ 	pa_nonce="nHLMxrOzq0JxANqYPDO5xQ==", 
+ 	pa_auth_code_type="possession_knowledge", 
+ 	pa_auth_code="Hxdu5EYzKG1R2EvifAr45cFkYHTbaxuhFhUNh6yOa6OcPhP8Pp8iSszlAKQPW8w6sIAFYbQAsvxjK/VKs1elqw==",
+ 	pa_client_data="eyJ0aW1lc3RhbXAiOiAxNzk3NTM0NDYwfQ==",
  	pa_version="4.0" 
 ```
 
