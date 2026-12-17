@@ -89,7 +89,7 @@ public abstract class PowerAuthHttpHeader {
      * @return Key-value pair, constructed as: {key}="{value}" if the value is empty, empty string otherwise.
      */
     protected String optionalHeaderField(String key, String value, boolean last) {
-        return value == null ? "" : headerField(key, value, last);
+        return (value == null || value.isEmpty()) ? "" : headerField(key, value, last);
     }
 
     /**
