@@ -33,7 +33,6 @@ For updating to 2026.12, please follow these migration guides:
 | User Data Store             | `user-data-store.war`       | 1.7.0   | Server component which stores clients' personal data securely.                    |
 | Liveness Check Proxy        | `liveness-check-proxy.war`  | 1.4.0   | Server component which is used for biometric liveness check.                      |
 | Mobile Utility Server       | `mobile-utility-server.war` | 2.3.0   | Server component for dynamic SSL pinning, text localization, and other utilities. |
-| SSL Pinning Tool            | `ssl-pinning-tool.jar`      | 2.1.0   | A command line utility used to sign SSL certificates for dynamic SSL pinning.     |
 
 
 ### Mobile Libraries
