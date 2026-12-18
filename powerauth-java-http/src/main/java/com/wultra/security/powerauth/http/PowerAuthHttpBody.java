@@ -33,13 +33,14 @@ public class PowerAuthHttpBody {
      * @param requestUri Request URI identifier (for example "/secure/payment", or "SEC_PAYM" - structure of URI ID is lose, but the first approach is suggested)
      * @param nonce Random 16B nonce value.
      * @param data Request data.
+     * @param clientData Optional client data (used if not null and not empty).
      * @return PowerAuth authentication base string.
      */
-    public static String getAuthenticationBaseString(String httpMethod, String requestUri, byte[] nonce, byte[] data) {
+    public static String getAuthenticationBaseString(String httpMethod, String requestUri, byte[] nonce, byte[] data, byte[] clientData) {
 
         String requestUriHash = "";
         if (requestUri != null) {
-            byte[] bytes = requestUri.getBytes(StandardCharsets.UTF_8);
+            final byte[] bytes = requestUri.getBytes(StandardCharsets.UTF_8);
             requestUriHash = Base64.getEncoder().encodeToString(bytes);
         }
 
@@ -53,10 +54,16 @@ public class PowerAuthHttpBody {
             nonceBase64 = Base64.getEncoder().encodeToString(nonce);
         }
 
+        String clientDataBase64 = "";
+        if (clientData != null) {
+            clientDataBase64 = Base64.getEncoder().encodeToString(clientData);
+        }
+
         return (httpMethod != null ? httpMethod.toUpperCase() : "GET")
                 + "&" + requestUriHash
                 + "&" + nonceBase64
-                + "&" + dataBase64;
+                + "&" + dataBase64
+                + ((clientData != null && clientData.length > 0) ? "&" + clientDataBase64 : "");
     }
 
 }
