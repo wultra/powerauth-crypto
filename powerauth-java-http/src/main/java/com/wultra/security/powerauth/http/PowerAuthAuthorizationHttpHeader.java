@@ -146,12 +146,13 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
     }
 
     /**
-     * Constructor with all required parameters.
+     * Constructor with all required and optional parameters.
      * @param activationId Activation ID.
      * @param applicationKey Application key.
      * @param authCode PowerAuth authentication code value.
      * @param authCodeType PowerAuth authentication code type.
      * @param nonce Nonce.
+     * @param clientData Client data.
      * @param version Version.
      */
     public PowerAuthAuthorizationHttpHeader(String activationId, String applicationKey, String authCode, String authCodeType, String nonce, String clientData, String version) {

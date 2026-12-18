@@ -33,7 +33,7 @@ public class PowerAuthHttpBody {
      * @param requestUri Request URI identifier (for example "/secure/payment", or "SEC_PAYM" - structure of URI ID is lose, but the first approach is suggested)
      * @param nonce Random 16B nonce value.
      * @param data Request data.
-     * @param clientData Optional client data (used if not null and empty).
+     * @param clientData Optional client data (used if not null and not empty).
      * @return PowerAuth authentication base string.
      */
     public static String getAuthenticationBaseString(String httpMethod, String requestUri, byte[] nonce, byte[] data, byte[] clientData) {

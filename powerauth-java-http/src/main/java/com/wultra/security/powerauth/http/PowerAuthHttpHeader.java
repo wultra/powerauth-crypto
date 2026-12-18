@@ -86,7 +86,7 @@ public abstract class PowerAuthHttpHeader {
      * @param key Key.
      * @param value Value.
      * @param last Indicates if this is the last header key-value pair.
-     * @return Key-value pair, constructed as: {key}="{value}" if the value is empty, empty string otherwise.
+     * @return Key-value pair, constructed as: {key}="{value}" if the value is present, empty string otherwise.
      */
     protected String optionalHeaderField(String key, String value, boolean last) {
         return (value == null || value.isEmpty()) ? "" : headerField(key, value, last);
@@ -97,7 +97,7 @@ public abstract class PowerAuthHttpHeader {
      * this header results in empty string.
      * @param key Key.
      * @param value Value.
-     * @return Key-value pair, constructed as: {key}="{value}" if the value is empty, empty string otherwise.
+     * @return Key-value pair, constructed as: {key}="{value}" if the value is present, empty string otherwise.
      */
     protected String optionalHeaderField(String key, String value) {
         return optionalHeaderField(key, value, false);
