@@ -128,12 +128,12 @@ public class PowerAuthTokenHttpHeader extends PowerAuthHttpHeader {
 
     @Override
     public String buildHttpHeader() {
-        return POWERAUTH_PREFIX
-                + headerField(Key.TOKEN_ID, this.tokenId)
-                + headerField(Key.TOKEN_DIGEST, this.tokenDigest)
-                + headerField(Key.NONCE, this.nonce)
-                + headerField(Key.TIMESTAMP, this.timestamp)
-                + headerField(Key.VERSION, this.version, true);
+        return POWERAUTH_PREFIX + String.join(", ",
+                headerField(Key.TOKEN_ID, this.tokenId),
+                headerField(Key.TOKEN_DIGEST, this.tokenDigest),
+                headerField(Key.NONCE, this.nonce),
+                headerField(Key.TIMESTAMP, this.timestamp),
+                headerField(Key.VERSION, this.version));
     }
 
     // Field getters

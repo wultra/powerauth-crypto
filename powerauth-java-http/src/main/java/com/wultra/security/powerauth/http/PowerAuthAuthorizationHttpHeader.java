@@ -196,21 +196,21 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
      */
     public String buildHttpHeader() {
         return switch (version) {
-            case "3.0", "3.1", "3.2", "3.3" -> POWERAUTH_PREFIX
-                    + headerField(Key.ACTIVATION_ID, this.activationId)
-                    + headerField(Key.APPLICATION_ID, this.applicationKey)
-                    + headerField(Key.NONCE, this.nonce)
-                    + headerField(Key.SIGNATURE_TYPE, this.authCodeType)
-                    + headerField(Key.SIGNATURE, this.authCode)
-                    + headerField(Key.VERSION, this.version, true);
-            default -> POWERAUTH_PREFIX
-                    + headerField(Key.ACTIVATION_ID, this.activationId)
-                    + headerField(Key.APPLICATION_ID, this.applicationKey)
-                    + headerField(Key.NONCE, this.nonce)
-                    + headerField(Key.AUTH_CODE_TYPE, this.authCodeType)
-                    + headerField(Key.AUTH_CODE, this.authCode)
-                    + optionalHeaderField(Key.CLIENT_DATA, this.clientData)
-                    + headerField(Key.VERSION, this.version, true);
+            case "3.0", "3.1", "3.2", "3.3" -> POWERAUTH_PREFIX + String.join(", ",
+                    headerField(Key.ACTIVATION_ID, this.activationId),
+                    headerField(Key.APPLICATION_ID, this.applicationKey),
+                    headerField(Key.NONCE, this.nonce),
+                    headerField(Key.SIGNATURE_TYPE, this.authCodeType),
+                    headerField(Key.SIGNATURE, this.authCode),
+                    headerField(Key.VERSION, this.version));
+            default -> POWERAUTH_PREFIX + String.join(", ",
+                    headerField(Key.ACTIVATION_ID, this.activationId),
+                    headerField(Key.APPLICATION_ID, this.applicationKey),
+                    headerField(Key.NONCE, this.nonce),
+                    headerField(Key.AUTH_CODE_TYPE, this.authCodeType),
+                    headerField(Key.AUTH_CODE, this.authCode)
+                            + optionalHeaderField(Key.CLIENT_DATA, this.clientData),
+                    headerField(Key.VERSION, this.version));
         };
     }
 

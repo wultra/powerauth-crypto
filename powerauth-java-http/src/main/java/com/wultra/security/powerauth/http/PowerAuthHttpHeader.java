@@ -63,44 +63,20 @@ public abstract class PowerAuthHttpHeader {
      * Helper method to build key-value pair.
      * @param key Key.
      * @param value Value.
-     * @param last Indicates if this is the last header key-value pair.
-     * @return Key-value pair, constructed as: {key}="{value}".
-     */
-    protected String headerField(String key, String value, boolean last) {
-        return (key + "=\"" + value + "\"") + (last ? "" : ", ");
-    }
-
-    /**
-     * Helper method to build key-value pair.
-     * @param key Key.
-     * @param value Value.
      * @return Key-value pair, constructed as: {key}="{value}".
      */
     protected String headerField(String key, String value) {
-        return headerField(key, value, false);
+        return key + "=\"" + value + "\"";
     }
 
     /**
-     * Helper method to build optional key-value pair. If the value is not present (null),
-     * this header results in empty string.
+     * Helper method to build an optional key-value pair with a leading separator.
      * @param key Key.
      * @param value Value.
-     * @param last Indicates if this is the last header key-value pair.
-     * @return Key-value pair, constructed as: {key}="{value}" if the value is empty, empty string otherwise.
-     */
-    protected String optionalHeaderField(String key, String value, boolean last) {
-        return (value == null || value.isEmpty()) ? "" : headerField(key, value, last);
-    }
-
-    /**
-     * Helper method to build optional key-value pair. If the value is not present (null),
-     * this header results in empty string.
-     * @param key Key.
-     * @param value Value.
-     * @return Key-value pair, constructed as: {key}="{value}" if the value is empty, empty string otherwise.
+     * @return Key-value pair with a leading separator if the value is present, empty string otherwise.
      */
     protected String optionalHeaderField(String key, String value) {
-        return optionalHeaderField(key, value, false);
+        return (value == null || value.isEmpty()) ? "" : ", " + headerField(key, value);
     }
 
     // Abstract methods to be overridden by subclass headers
