@@ -133,7 +133,7 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
     }
 
     /**
-     * Constructor with all required parameters.
+     * Constructor with required parameters.
      * @param activationId Activation ID.
      * @param applicationKey Application key.
      * @param authCode PowerAuth authentication code value.
