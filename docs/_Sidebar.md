@@ -13,6 +13,7 @@
 **Authentication**
 
 - [Authentication Codes](./Computing-and-Validating-Authentication-Codes.md)
+- [Digital Signatures](./Digital-Signatures.md)
 - [MAC Token Based Authentication](./MAC-Token-Based-Authentication.md)
 
 **Encryption**
