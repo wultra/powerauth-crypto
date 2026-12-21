@@ -75,6 +75,11 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
         private static final String NONCE = "pa_nonce";
 
         /**
+         * Key representing the "pa_client_data" (optional value) in the PowerAuth authorization header.
+         */
+        private static final String CLIENT_DATA = "pa_client_data";
+
+        /**
          * Key representing the "pa_version" in the PowerAuth authorization header.
          */
         private static final String VERSION = "pa_version";
@@ -107,6 +112,11 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
     private String nonce;
 
     /**
+     * Field representing optional associated client data.
+     */
+    private String clientData;
+
+    /**
      * Field representing protocol version.
      */
     private String version;
@@ -123,7 +133,7 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
     }
 
     /**
-     * Constructor with all required parameters.
+     * Constructor with required parameters.
      * @param activationId Activation ID.
      * @param applicationKey Application key.
      * @param authCode PowerAuth authentication code value.
@@ -132,11 +142,26 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
      * @param version Version.
      */
     public PowerAuthAuthorizationHttpHeader(String activationId, String applicationKey, String authCode, String authCodeType, String nonce, String version) {
+        this(activationId, applicationKey, authCode, authCodeType, nonce, null, version);
+    }
+
+    /**
+     * Constructor with all required and optional parameters.
+     * @param activationId Activation ID.
+     * @param applicationKey Application key.
+     * @param authCode PowerAuth authentication code value.
+     * @param authCodeType PowerAuth authentication code type.
+     * @param nonce Nonce.
+     * @param clientData Client data.
+     * @param version Version.
+     */
+    public PowerAuthAuthorizationHttpHeader(String activationId, String applicationKey, String authCode, String authCodeType, String nonce, String clientData, String version) {
         this.activationId = activationId;
         this.applicationKey = applicationKey;
         this.authCode = authCode;
         this.authCodeType = authCodeType;
         this.nonce = nonce;
+        this.clientData = clientData;
         this.version = version;
     }
 
@@ -151,6 +176,7 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
         this.activationId         = map.get(Key.ACTIVATION_ID);
         this.applicationKey       = map.get(Key.APPLICATION_ID);
         this.nonce                = map.get(Key.NONCE);
+        this.clientData           = map.get(Key.CLIENT_DATA);
         this.version              = map.get(Key.VERSION);
         switch (version) {
             case "3.0", "3.1", "3.2", "3.3" -> {
@@ -172,21 +198,23 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
     public String buildHttpHeader() {
         return switch (version) {
             case "3.0", "3.1", "3.2", "3.3" -> POWERAUTH_PREFIX
-                    + headerField(Key.ACTIVATION_ID, this.activationId) + ", "
-                    + headerField(Key.APPLICATION_ID, this.applicationKey) + ", "
-                    + headerField(Key.NONCE, this.nonce) + ", "
-                    + headerField(Key.SIGNATURE_TYPE, this.authCodeType) + ", "
-                    + headerField(Key.SIGNATURE, this.authCode) + ", "
-                    + headerField(Key.VERSION, this.version);
+                    + headerField(Key.ACTIVATION_ID, this.activationId)
+                    + headerField(Key.APPLICATION_ID, this.applicationKey)
+                    + headerField(Key.NONCE, this.nonce)
+                    + headerField(Key.SIGNATURE_TYPE, this.authCodeType)
+                    + headerField(Key.SIGNATURE, this.authCode)
+                    + headerField(Key.VERSION, this.version, true);
             default -> POWERAUTH_PREFIX
-                    + headerField(Key.ACTIVATION_ID, this.activationId) + ", "
-                    + headerField(Key.APPLICATION_ID, this.applicationKey) + ", "
-                    + headerField(Key.NONCE, this.nonce) + ", "
-                    + headerField(Key.AUTH_CODE_TYPE, this.authCodeType) + ", "
-                    + headerField(Key.AUTH_CODE, this.authCode) + ", "
-                    + headerField(Key.VERSION, this.version);
+                    + headerField(Key.ACTIVATION_ID, this.activationId)
+                    + headerField(Key.APPLICATION_ID, this.applicationKey)
+                    + headerField(Key.NONCE, this.nonce)
+                    + headerField(Key.AUTH_CODE_TYPE, this.authCodeType)
+                    + headerField(Key.AUTH_CODE, this.authCode)
+                    + optionalHeaderField(Key.CLIENT_DATA, this.clientData)
+                    + headerField(Key.VERSION, this.version, true);
         };
     }
+
 
     // Field getters
 
@@ -228,6 +256,14 @@ public class PowerAuthAuthorizationHttpHeader extends PowerAuthHttpHeader {
      */
     public String getNonce() {
         return nonce;
+    }
+
+    /**
+     * Get client data.
+     * @return Client data.
+     */
+    public String getClientData() {
+        return clientData;
     }
 
     /**

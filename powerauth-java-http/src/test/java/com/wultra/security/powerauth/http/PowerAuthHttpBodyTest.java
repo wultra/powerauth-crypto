@@ -22,6 +22,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 /**
  * Tests for HTTP body normalization routine.
@@ -58,6 +59,9 @@ public class PowerAuthHttpBodyTest {
         // Request body for the login request - platform and language code, ... utf-8
         byte[] body;
 
+        // Associated client data
+        byte[] clientData;
+
         // Resulting authentication base string
         String authBaseString;
 
@@ -65,59 +69,73 @@ public class PowerAuthHttpBodyTest {
         resourceId = "/pa/login";
         nonce = Base64.getDecoder().decode("vkueT796IGqdXlfVIJrB9A==");
         body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
-        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body, null);
         assertEquals(authBaseString, "POST&L3BhL2xvZ2lu&vkueT796IGqdXlfVIJrB9A==&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9");
 
         method = "GET";
         resourceId = "/pa/login";
         nonce = Base64.getDecoder().decode("t5W/nUcGPKAVUjA11ydJeQ==");
         body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
-        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body, null);
         assertEquals(authBaseString, "GET&L3BhL2xvZ2lu&t5W/nUcGPKAVUjA11ydJeQ==&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9");
 
         method = "POST";
         nonce = Base64.getDecoder().decode("oXcwuuRCCEHiw/pFiIg4bA==");
         body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
-        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, null, nonce, body);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, null, nonce, body, null);
         assertEquals(authBaseString, "POST&&oXcwuuRCCEHiw/pFiIg4bA==&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9");
+
+        method = "POST";
+        nonce = Base64.getDecoder().decode("oXcwuuRCCEHiw/pFiIg4bA==");
+        body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
+        clientData = "{\"timestamp\": 12345}".getBytes(StandardCharsets.UTF_8);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, null, nonce, body, clientData);
+        assertEquals(authBaseString, "POST&&oXcwuuRCCEHiw/pFiIg4bA==&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9&eyJ0aW1lc3RhbXAiOiAxMjM0NX0=");
+
+        method = "POST";
+        nonce = Base64.getDecoder().decode("oXcwuuRCCEHiw/pFiIg4bA==");
+        body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
+        clientData = "{\"timestamp\": 12345}".getBytes(StandardCharsets.UTF_8);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, null, nonce, body, clientData);
+        assertNotEquals(authBaseString, "POST&&oXcwuuRCCEHiw/pFiIg4bA==&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9");
 
         method = "POST";
         resourceId = "/pa/login";
         nonce = Base64.getDecoder().decode("U2EjaQ2N7KMlrghn7KL+3A==");
         body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
-        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body, null);
         assertEquals(authBaseString, "POST&L3BhL2xvZ2lu&U2EjaQ2N7KMlrghn7KL+3A==&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9");
 
         method = "POST";
         resourceId = "/pa/login";
         nonce = Base64.getDecoder().decode("UWtQ9nMNGtJQbZ9zx/J3FQ==");
         body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
-        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body, null);
         assertEquals(authBaseString, "POST&L3BhL2xvZ2lu&UWtQ9nMNGtJQbZ9zx/J3FQ==&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9");
 
         resourceId = "/pa/login";
         nonce = Base64.getDecoder().decode("UWtQ9nMNGtJQbZ9zx/J3FQ==");
         body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
-        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(null, resourceId, nonce, body);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(null, resourceId, nonce, body, null);
         assertEquals(authBaseString, "GET&L3BhL2xvZ2lu&UWtQ9nMNGtJQbZ9zx/J3FQ==&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9");
 
         method = "POST";
         resourceId = "/pa/login";
         body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
-        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, null, body);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, null, body, null);
         assertEquals(authBaseString, "POST&L3BhL2xvZ2lu&&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9");
 
         method = "POST";
         resourceId = "/pa/login";
         nonce = new byte[16];
         body = "{\"Platform\": \"A\",\"LanguageCode\": \"ENG\"}".getBytes(StandardCharsets.UTF_8);
-        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, body, null);
         assertEquals(authBaseString, "POST&L3BhL2xvZ2lu&AAAAAAAAAAAAAAAAAAAAAA==&eyJQbGF0Zm9ybSI6ICJBIiwiTGFuZ3VhZ2VDb2RlIjogIkVORyJ9");
 
         method = "POST";
         resourceId = "/pa/login";
         nonce = new byte[16];
-        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, null);
+        authBaseString = PowerAuthHttpBody.getAuthenticationBaseString(method, resourceId, nonce, null, null);
         assertEquals(authBaseString, "POST&L3BhL2xvZ2lu&AAAAAAAAAAAAAAAAAAAAAA==&");
 
     }

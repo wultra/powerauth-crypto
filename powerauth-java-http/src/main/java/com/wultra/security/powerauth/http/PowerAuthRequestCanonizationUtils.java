@@ -52,15 +52,15 @@ public class PowerAuthRequestCanonizationUtils {
             return "";
         }
         List<Map<String, String>> items = new ArrayList<>();
-        String[] keyValuePairs = queryString.split("&"); // ... get the key value pairs
+        final String[] keyValuePairs = queryString.split("&"); // ... get the key value pairs
         for (String keyValue : keyValuePairs) {
-            String[] tmp = keyValue.split("=", 2);
+            final String[] tmp = keyValue.split("=", 2);
             if (tmp.length != 2) { // ... skip invalid values (this will likely fail authentication code verification)
                 continue;
             }
-            String key = URLDecoder.decode(tmp[0], StandardCharsets.UTF_8); // decoded GET query attribute key
-            String val = URLDecoder.decode(tmp[1], StandardCharsets.UTF_8); // decoded GET query attribute value
-            Map<String, String> pair = new HashMap<>();
+            final String key = URLDecoder.decode(tmp[0], StandardCharsets.UTF_8); // decoded GET query attribute key
+            final String val = URLDecoder.decode(tmp[1], StandardCharsets.UTF_8); // decoded GET query attribute value
+            final Map<String, String> pair = new HashMap<>();
             pair.put(KEY, key);
             pair.put(VAL, val);
             items.add(pair);
@@ -68,10 +68,10 @@ public class PowerAuthRequestCanonizationUtils {
 
         // Sort the query key pair collection
         items.sort((left, right) -> {
-            String leftKey = left.get(KEY);
-            String leftVal = left.get(VAL);
-            String rightKey = right.get(KEY);
-            String rightVal = right.get(VAL);
+            final String leftKey = left.get(KEY);
+            final String leftVal = left.get(VAL);
+            final String rightKey = right.get(KEY);
+            final String rightVal = right.get(VAL);
             if (leftKey != null && leftKey.equals(rightKey)) {
                 return leftVal != null ? leftVal.compareTo(rightVal) : -1;
             } else {
@@ -83,8 +83,8 @@ public class PowerAuthRequestCanonizationUtils {
         StringBuilder authBaseString = new StringBuilder();
         boolean firstSkipped = false;
         for (Map<String, String> pair : items) {
-            String key = pair.get(KEY);
-            String val = pair.get(VAL);
+            final String key = pair.get(KEY);
+            final String val = pair.get(VAL);
             if (firstSkipped) { // ... for all items except for the first one, prepend "&"
                 authBaseString.append("&");
             } else {

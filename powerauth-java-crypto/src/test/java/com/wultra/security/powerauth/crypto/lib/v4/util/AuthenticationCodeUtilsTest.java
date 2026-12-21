@@ -48,7 +48,7 @@ class AuthenticationCodeUtilsTest {
     private static final KeyConvertor KEY_CONVERTOR = new KeyConvertor();
     private static final KeyGenerator KEY_GENERATOR = new KeyGenerator();
     private static final AuthenticationCodeUtils AUTHENTICATION_CODE_UTILS = new AuthenticationCodeUtils();
-    private static final ObjectMapper MAPPER = JsonMapper.builder().build();;
+    private static final ObjectMapper MAPPER = JsonMapper.builder().build();
 
     static {
         Security.addProvider(new BouncyCastleProvider());
