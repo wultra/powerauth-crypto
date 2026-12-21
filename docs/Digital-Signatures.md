@@ -99,7 +99,7 @@ Each key signs a different `input[i]` because the protected headers differ. For 
 
 When the operation requires hybrid verification, **both signatures must be present and valid**. For example, with `EC_P384_ML_L3`, verify the `ES384` and `ML-DSA-65` signatures using the expected keys for the same signer and scope. Reconstruct each signing input from the received `protected` and `payload` strings without re-serializing the JSON.
 
-To pass a device-signed JWS to [PowerAuth Server](https://developers.wultra.com/components/powerauth-server/develop/documentation/WebServices-Methods-V4.html#jwt-signature-verification), use `POST /rest/v4/jwt/verify` with `activationId`, the complete JWS in `signedData` and `signatureFormat` set to `JWS_JSON` for JSON serialization.
+To pass a device-signed JWS to [PowerAuth Server](https://developers.wultra.com/components/powerauth-server/develop/documentation/WebServices-Methods-V4.html#jwt-signature-verification), use `POST /rest/v4/jwt/verify` with `activationId`, the complete JWS in `signedData` and `signatureFormat` set to `JWS_JSON` for JSON serialization. This endpoint validates the supplied signatures but does not require the hybrid pair to be present. For hybrid verification, the Intermediate Server Application must additionally require signatures with both expected protected `alg` values and accept the JWS only if this check passes and `signatureValid` is `true`.
 
 ## Example Payment Approval
 
